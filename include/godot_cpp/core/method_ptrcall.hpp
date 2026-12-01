@@ -44,7 +44,7 @@ struct PtrToArg {};
 #define MAKE_PTRARG(m_type) \
 	template <> \
 	struct PtrToArg<m_type> { \
-		_FORCE_INLINE_ static m_type convert(const void *p_ptr) { \
+		_FORCE_INLINE_ static const m_type &convert(const void *p_ptr) { \
 			return *reinterpret_cast<const m_type *>(p_ptr); \
 		} \
 		typedef m_type EncodeT; \
@@ -54,7 +54,7 @@ struct PtrToArg {};
 	}; \
 	template <> \
 	struct PtrToArg<const m_type &> { \
-		_FORCE_INLINE_ static m_type convert(const void *p_ptr) { \
+		_FORCE_INLINE_ static const m_type &convert(const void *p_ptr) { \
 			return *reinterpret_cast<const m_type *>(p_ptr); \
 		} \
 		typedef m_type EncodeT; \
@@ -94,7 +94,7 @@ struct PtrToArg {};
 #define MAKE_PTRARG_BY_REFERENCE(m_type) \
 	template <> \
 	struct PtrToArg<m_type> { \
-		_FORCE_INLINE_ static m_type convert(const void *p_ptr) { \
+		_FORCE_INLINE_ static const m_type &convert(const void *p_ptr) { \
 			return *reinterpret_cast<const m_type *>(p_ptr); \
 		} \
 		typedef m_type EncodeT; \
@@ -104,7 +104,7 @@ struct PtrToArg {};
 	}; \
 	template <> \
 	struct PtrToArg<const m_type &> { \
-		_FORCE_INLINE_ static m_type convert(const void *p_ptr) { \
+		_FORCE_INLINE_ static const m_type &convert(const void *p_ptr) { \
 			return *reinterpret_cast<const m_type *>(p_ptr); \
 		} \
 		typedef m_type EncodeT; \
