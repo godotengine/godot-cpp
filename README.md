@@ -48,6 +48,27 @@ env = SConscript("godot-cpp/SConstruct", {"api_version": "4.7"})
 This is highly recommended! It allows the extension author to ensure that their extension
 is built with a version that provides all the necessary features by default.
 
+You can also build godot-cpp from your extension's SCons script. Add an option so that it is
+built only on request, and an existing godot-cpp build is reused by default:
+
+```python
+from SCons.Variables import BoolVariable, Variables
+
+opts = Variables(None, ARGUMENTS)
+opts.Add(BoolVariable("godot_cpp", "Build godot-cpp", "no"))
+env = Environment()
+opts.Update(env)
+Export("env")
+
+if env["godot_cpp"]:
+    SConscript("godot-cpp/SConstruct")
+```
+
+When godot-cpp is built this way, command-line options such as
+`custom_api_file=extension_api.json` are passed on to it as well. godot-cpp lists the API file
+as an input of its generated bindings, so changing it regenerates the bindings on the next
+build. `generate_bindings=yes` forces regeneration on every build, which is slower.
+
 ## Contributing
 
 We greatly appreciate help in maintaining and extending this project. If you
