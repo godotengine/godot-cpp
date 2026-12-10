@@ -3,9 +3,9 @@
 		"version_major": 4,
 		"version_minor": 8,
 		"version_patch": 0,
-		"version_status": "rc2",
+		"version_status": "stable",
 		"version_build": "official",
-		"version_full_name": "Godot Engine v4.8.rc2.official",
+		"version_full_name": "Godot Engine v4.8.stable.official",
 		"precision": "single"
 	},
 	"builtin_class_sizes": [
