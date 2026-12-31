@@ -27,12 +27,26 @@ Its usage is listed as:
     $ python build_profile.py BUILD_PROFILE INPUT_JSON [OUTPUT_JSON]
 ]]
 function(build_profile_generate_trimmed_api BUILD_PROFILE INPUT_JSON OUTPUT_JSON)
+    set(_tmp_output "${OUTPUT_JSON}.tmp")
     execute_process(
         COMMAND
             "${Python3_EXECUTABLE}" "${godot-cpp_SOURCE_DIR}/build_profile.py" "${BUILD_PROFILE}" "${INPUT_JSON}"
-            "${OUTPUT_JSON}"
-        WORKING_DIRECTORY ${godot-cpp_SOURCE_DIR}
+            "${_tmp_output}"
+        WORKING_DIRECTORY "${godot-cpp_SOURCE_DIR}"
+        RESULT_VARIABLE _res
     )
+    if(NOT _res EQUAL 0)
+        file(REMOVE "${_tmp_output}")
+        message(FATAL_ERROR "Failed to generate trimmed API file from build profile '${BUILD_PROFILE}'")
+    endif()
+    execute_process(
+        COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${_tmp_output}" "${OUTPUT_JSON}"
+        RESULT_VARIABLE _copy_res
+    )
+    file(REMOVE "${_tmp_output}")
+    if(NOT _copy_res EQUAL 0)
+        message(FATAL_ERROR "Failed to update trimmed API file '${OUTPUT_JSON}'")
+    endif()
 endfunction()
 
 #[[ Generate File List
