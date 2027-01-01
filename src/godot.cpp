@@ -350,8 +350,8 @@ void ::godot::internal::DocData::load_data() const {
 	memcpy(compressed.ptrw(), data, compressed_size);
 
 	// FileAccess::COMPRESSION_DEFLATE = 1
-	PackedByteArray decompressed = compressed.decompress(uncompressed_size, 1);
-
+	const PackedByteArray decompressed = compressed.decompress(uncompressed_size, 1);
+	ERR_FAIL_COND_MSG(decompressed.size() != uncompressed_size, "Failed to decompress embedded documentation XML.");
 	::godot::gdextension_interface::editor_help_load_xml_from_utf8_chars_and_len(reinterpret_cast<const char *>(decompressed.ptr()), uncompressed_size);
 }
 
