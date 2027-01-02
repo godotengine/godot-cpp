@@ -47,6 +47,18 @@ function(build_profile_generate_trimmed_api BUILD_PROFILE INPUT_JSON OUTPUT_JSON
     if(NOT _copy_res EQUAL 0)
         message(FATAL_ERROR "Failed to update trimmed API file '${OUTPUT_JSON}'")
     endif()
+
+    get_filename_component(_build_profile_abs "${BUILD_PROFILE}" ABSOLUTE BASE_DIR "${godot-cpp_SOURCE_DIR}")
+    get_filename_component(_input_json_abs "${INPUT_JSON}" ABSOLUTE BASE_DIR "${godot-cpp_SOURCE_DIR}")
+    set_property(
+        DIRECTORY
+        APPEND
+        PROPERTY
+            CMAKE_CONFIGURE_DEPENDS
+                "${_build_profile_abs}"
+                "${_input_json_abs}"
+                "${godot-cpp_SOURCE_DIR}/build_profile.py"
+    )
 endfunction()
 
 #[[ Generate File List
